@@ -27,8 +27,7 @@
   <p><b></b>NEWS:</b> Like Squares? Well, I'm making a prestige tree mod! Just hope you'll love it! I might even make a galaxy.click account for publishing the game on there!</p>
   <a href="https://square-fan64.github.io/The-Square-Tree">The Square Tree</a> <p><i>An Incremental Game about Squares.</i></p>
  <!-- 1. Load the vis-network graph library -->
-<script type="text/javascript" src="https://unpkg.com"></script>
-
+ <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vis-network@10.1.7/standalone/umd/vis-network.min.js"></script>
 <!-- 2. Create the dark box for your map -->
 <div id="site-map" style="width: 100%; max-width: 600px; height: 350px; margin: 30px auto; border: 1px solid #30363d; border-radius: 8px; background-color: #0d1117;"></div>
 
@@ -43,8 +42,6 @@
   // Each 'edge' is a line connecting two pages
   const edges = new vis.DataSet([
     { from: 1, to: 2 },
-    { from: 1, to: 3 },
-    { from: 2, to: 3 }
   ]);
 
   const container = document.getElementById("site-map");
