@@ -26,5 +26,55 @@
   <p>I may make stuff, or not, depends! :D</p>
   <p><b></b>NEWS:</b> Like Squares? Well, I'm making a prestige tree mod! Just hope you'll love it! I might even make a galaxy.click account for publishing the game on there!</p>
   <a href="https://square-fan64.github.io/The-Square-Tree">The Square Tree</a> <p><i>An Incremental Game about Squares.</i></p>
+ <!-- 1. Load the vis-network graph library -->
+<script type="text/javascript" src="https://unpkg.com"></script>
+
+<!-- 2. Create the dark box for your map -->
+<div id="site-map" style="width: 100%; max-width: 600px; height: 350px; margin: 30px auto; border: 1px solid #30363d; border-radius: 8px; background-color: #0d1117;"></div>
+
+<!-- 3. Define your pages (nodes) and connections (edges) -->
+<script type="text/javascript">
+  // Each 'node' is a page on your site
+  const nodes = new vis.DataSet([
+    { id: 1, label: "Homepage", url: "index.html", color: "#58a6ff" },
+    { id: 2, label: "The Square Tree [CRTL+CLICK]", url: "The-Square-Tree", color: "#3fb950" }
+  ]);
+
+  // Each 'edge' is a line connecting two pages
+  const edges = new vis.DataSet([
+    { from: 1, to: 2 },
+    { from: 1, to: 3 },
+    { from: 2, to: 3 }
+  ]);
+
+  const container = document.getElementById("site-map");
+  const data = { nodes: nodes, edges: edges };
+  const options = {
+    nodes: {
+      shape: "dot",
+      size: 14,
+      font: { color: "#e6edf3", size: 14 }
+    },
+    edges: {
+      color: "#484f58",
+      width: 2
+    },
+    physics: {
+      stabilization: false
+    }
+  };
+
+  const network = new vis.Network(container, data, options);
+
+  // Make nodes open their webpage when clicked
+  network.on("click", function (params) {
+    if (params.nodes.length > 0) {
+      const clickedNode = nodes.get(params.nodes[0]);
+      if (clickedNode.url) {
+        window.location.href = clickedNode.url;
+      }
+    }
+  });
+</script>
 </body>
 </html>
