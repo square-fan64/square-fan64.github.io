@@ -39,8 +39,9 @@
     { id: 2, label: "The Square Tree [CRTL+CLICK]", url: "The-Square-Tree", color: "#3fb950" },
     { id: 3, label: "Blog", url: "blog", color: "#0324fc" },
     { id: 4, label: "The Square Tree's a WIP?!", url: "blog/1", colour: "#03ecfc" },
-    { id: 5, label: "Celestial Official Guide", url: "celestial,s", colour: "#FFFFFF" }
-
+    { id: 5, label: "Celestial Official Guide", url: "celestials", colour: "#FFFFFF" }
+    { id: 6, label: "Maps", url: "map", colour: "#080808"
+ 
   ]);
 
   // Each 'edge' is a line connecting two pages
@@ -48,7 +49,8 @@
     { from: 1, to: 2 },
     { from: 1, to: 3 },
     { from: 3, to: 4 },
-    { from: 1, to: 5 }
+    { from: 1, to: 6 },
+    { from: 6, to: 5 }
   ]);
 
   const container = document.getElementById("site-map");
